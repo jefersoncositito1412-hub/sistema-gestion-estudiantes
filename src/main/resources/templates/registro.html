@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Estudiante</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #123b65;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1675c1;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d548f;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #1675c1;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Registrar Nuevo Estudiante</h2>
+
+        <form id="formulario">
+
+            <label>Nombres:</label>
+            <input type="text" id="nombres" required>
+
+            <label>Apellidos:</label>
+            <input type="text" id="apellidos" required>
+
+            <label>Correo electrónico:</label>
+            <input type="email" id="correo" required>
+
+            <label>Carrera profesional:</label>
+            <input type="text" id="carrera" required>
+
+            <button type="submit">Guardar Estudiante</button>
+
+        </form>
+
+        <a href="/" class="volver">Volver al inicio</a>
+
+    </div>
+
+    <script>
+        document.getElementById("formulario").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const estudiante = {
+                nombres: document.getElementById("nombres").value,
+                apellidos: document.getElementById("apellidos").value,
+                correo: document.getElementById("correo").value,
+                carrera: document.getElementById("carrera").value
+            };
+
+            try {
+                const respuesta = await fetch("/api/estudiantes", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(estudiante)
+                });
+
+                if (respuesta.ok) {
+                    alert("¡Estudiante registrado correctamente!");
+                    document.getElementById("formulario").reset();
+                } else {
+                    alert("No se pudo registrar el estudiante.");
+                }
+            } catch (error) {
+                alert("Error al conectar con el servidor.");
+            }
+        });
+    </script>
+
+</body>
+</html>

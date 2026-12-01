@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Estudiantes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #123b65;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .acciones {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #1675c1;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #123b65;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1675c1;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Estudiantes Registrados</h2>
+
+    <div class="acciones">
+        <a href="/registro" class="btn">+ Nuevo Estudiante</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Correo</th>
+                <th>Carrera</th>
+            </tr>
+        </thead>
+
+        
+<tbody>
+    <tr th:each="estudiante : ${estudiantes}">
+        <td th:text="${estudiante.id}"></td>
+        <td th:text="${estudiante.nombres}"></td>
+        <td th:text="${estudiante.apellidos}"></td>
+        <td th:text="${estudiante.correo}"></td>
+        <td th:text="${estudiante.carrera}"></td>
+       
+<td>
+    <a th:href="@{/estudiantes/editar/{id}(id=${estudiante.id})}"
+       style="background:#f59e0b; color:white; padding:8px 12px;
+              text-decoration:none; border-radius:5px;">
+        Editar
+    </a>
+
+    <a th:href="@{/estudiantes/eliminar/{id}(id=${estudiante.id})}"
+       onclick="return confirm('¿Estás seguro de eliminar este estudiante?')"
+       style="background:#dc2626; color:white; padding:8px 12px;
+              text-decoration:none; border-radius:5px;">
+        Eliminar
+    </a>
+</td>
+
+    </tr>
+</tbody>
+
+    </table>
+
+    <a href="/" class="volver">← Volver al inicio</a>
+
+</div>
+
+</body>
+</html>
